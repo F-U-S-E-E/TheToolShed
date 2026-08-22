@@ -54,5 +54,5 @@ remains so its timestamp can be compared with FUSE's frame-spike phase report.
 
 ## Project
 
-- **Repository:** <https://github.com/Hrogers-Rog/TheToolShed>
+- **Repository:** <https://github.com/F-U-S-E-E/TheToolShed>
 - **Requires:** [FUSE](https://github.com/F-U-S-E-E/FuseDevelopmentGroup)
