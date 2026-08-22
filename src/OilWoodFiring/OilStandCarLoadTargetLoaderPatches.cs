@@ -119,7 +119,7 @@ namespace Toolshed.OilWoodFiring
 			float addedQuantity = Mathf.Clamp(
 				OilFuelConstants.BunkerCLoadingRateGallonsPerSecond * Mathf.Max(dt, 0f),
 				0f,
-				loadSlot.MaximumCapacity - currentLoad.Quantity);
+				Mathf.Max(0f, loadSlot.MaximumCapacity - currentLoad.Quantity));
 			if (__instance.sourceIndustry != null)
 			{
 				Model.Ops.Definition.Load bunkerCLoad = OilFuelRegistry.GetOrCreateBunkerCLoad();

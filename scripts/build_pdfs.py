@@ -29,12 +29,19 @@ MANUALS = [
 
 
 def main():
+    missing = []
+    for manual in MANUALS:
+        missing.extend(path for _, path in manual["sections"] if not os.path.isfile(path))
+    if missing:
+        for path in missing:
+            print("  ! missing section source: %s" % path)
+        print("")
+        print("0/%d manuals built" % len(MANUALS))
+        return 1
+
     ok = 0
     for m in MANUALS:
         os.makedirs(os.path.dirname(m["out"]), exist_ok=True)
-        for _, p in m["sections"]:
-            if not os.path.isfile(p):
-                print("  ! missing section source: %s" % p)
         try:
             path, n = build(m["out"], m["title"], m["subtitle"], m["sections"])
             print("OK  %-44s %2d sections  %6.1f KB"

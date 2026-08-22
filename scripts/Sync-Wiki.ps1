@@ -54,8 +54,20 @@ if (Test-Path -LiteralPath $WorkDir) {
 else {
     git clone --quiet $WikiUrl $WorkDir
     if ($LASTEXITCODE -ne 0) {
-        throw "Could not clone $WikiUrl. Create and save the wiki's first page in GitHub, then retry."
+        throw "Could not clone the wiki repository. Create and save the wiki's first page in GitHub, then retry."
     }
+}
+
+$missingSources = @(
+    foreach ($sourceName in $pageMap.Keys) {
+        $source = Join-Path $docsDir $sourceName
+        if (-not (Test-Path -LiteralPath $source -PathType Leaf)) {
+            $sourceName
+        }
+    }
+)
+if ($missingSources.Count -gt 0) {
+    throw "Missing source doc(s): $($missingSources -join ', ')"
 }
 
 Get-ChildItem -LiteralPath $WorkDir -Filter '*.md' -File | Remove-Item -Force
@@ -63,11 +75,6 @@ Get-ChildItem -LiteralPath $WorkDir -Filter '*.md' -File | Remove-Item -Force
 $copied = 0
 foreach ($entry in $pageMap.GetEnumerator()) {
     $source = Join-Path $docsDir $entry.Key
-    if (-not (Test-Path -LiteralPath $source -PathType Leaf)) {
-        Write-Warning "Missing source doc: $($entry.Key)"
-        continue
-    }
-
     $body = Convert-Links (Get-Content -Raw -LiteralPath $source)
     $footer = "`n`n---`n`n*Mirrored from [``docs/$($entry.Key)``]($blobBase/docs/$($entry.Key)) - edit the repository copy.*`n"
     Set-Content -LiteralPath (Join-Path $WorkDir "$($entry.Value).md") -Value ($body.TrimEnd() + $footer) -Encoding utf8
