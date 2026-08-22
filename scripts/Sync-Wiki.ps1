@@ -8,7 +8,7 @@
 #>
 [CmdletBinding()]
 param(
-    [string] $WikiUrl = 'https://github.com/Hrogers-Rog/TheToolShed.wiki.git',
+    [string] $WikiUrl = 'https://github.com/F-U-S-E-E/TheToolShed.wiki.git',
     [string] $WorkDir = (Join-Path $env:TEMP 'toolshed-wiki-sync'),
     [switch] $DryRun
 )
@@ -17,7 +17,7 @@ $ErrorActionPreference = 'Stop'
 
 $repoRoot = Split-Path -Parent $PSScriptRoot
 $docsDir = Join-Path $repoRoot 'docs'
-$blobBase = 'https://github.com/Hrogers-Rog/TheToolShed/blob/main'
+$blobBase = 'https://github.com/F-U-S-E-E/TheToolShed/blob/main'
 
 $pageMap = [ordered]@{
     'GETTING_STARTED.md'       = 'Getting-Started'
@@ -105,7 +105,7 @@ authoring tool and is not required by players.
 
 ## Project
 
-- [Repository](https://github.com/Hrogers-Rog/TheToolShed)
+- [Repository](https://github.com/F-U-S-E-E/TheToolShed)
 - [FUSE](https://github.com/F-U-S-E-E/FuseDevelopmentGroup)
 
 ---

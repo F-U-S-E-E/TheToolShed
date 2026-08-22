@@ -80,4 +80,4 @@ Include `FUSE.log`, `Player.log`, the output of `/fuse.loaded`, your mod list, a
 the route package involved. Toolshed problems are usually route-content problems,
 so naming the route matters.
 
-Issues: <https://github.com/Hrogers-Rog/TheToolShed/issues>
+Issues: <https://github.com/F-U-S-E-E/TheToolShed/issues>

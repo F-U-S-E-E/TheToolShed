@@ -48,5 +48,5 @@ that fuel. See [Oil & Wood Firing](OIL_WOOD_FIRING.md).
 
 ## Project
 
-- **Repository:** <https://github.com/Hrogers-Rog/TheToolShed>
+- **Repository:** <https://github.com/F-U-S-E-E/TheToolShed>
 - **Requires:** [FUSE](https://github.com/F-U-S-E-E/FuseDevelopmentGroup)
