@@ -2,6 +2,7 @@
   <PropertyGroup>
     <TargetFramework>net48</TargetFramework>
     <AssemblyName>ToolshedSelectiveInterchanges</AssemblyName>
+    <Version>0.1.2</Version>
     <RootNamespace>Toolshed</RootNamespace>
     <LangVersion>latest</LangVersion>
     <ImplicitUsings>disable</ImplicitUsings>

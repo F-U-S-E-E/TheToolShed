@@ -160,6 +160,7 @@ namespace Toolshed.ServiceFacilities
 			{
 				_clip = animationMap.ClipForName(animationMapKey);
 				_resolvedSampleRoot = ResolveSampleRoot();
+				_hasLastNormalized = false;
 				if (debugLogging)
 				{
 					Main.Log("[ServiceFacility][Loader] storage animation bound mapKey=" + animationMapKey + ", clip=" + _clip.name + ", mapRoot=" + animationMap.gameObject.name + ", sampleRoot=" + SampleRoot().name);
@@ -199,8 +200,6 @@ namespace Toolshed.ServiceFacilities
 			}
 			bool changed = !_hasLastNormalized
 				|| Mathf.Abs(_lastNormalized - normalized) >= 0.001f;
-			_hasLastNormalized = true;
-			_lastNormalized = normalized;
 			if (!changed)
 			{
 				// LateUpdate may call this to repair a streamed fallback transform.
@@ -208,6 +207,8 @@ namespace Toolshed.ServiceFacilities
 				ApplyTransformFallback(normalized);
 				return;
 			}
+			_hasLastNormalized = true;
+			_lastNormalized = normalized;
 			LogStorageState(quantity, storageCapacity, normalized);
 			if (_clip != null)
 			{

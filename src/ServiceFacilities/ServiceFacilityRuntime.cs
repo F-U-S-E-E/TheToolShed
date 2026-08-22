@@ -2239,15 +2239,18 @@ namespace Toolshed.ServiceFacilities
 			}
 
 			private static Dictionary<string, T> Index<T>(T[] values, Func<T, string> keySelector)
+				where T : UnityEngine.Object
 			{
 				Dictionary<string, T> result = new Dictionary<string, T>(StringComparer.OrdinalIgnoreCase);
 				for (int i = 0; i < values.Length; i++)
 				{
 					T value = values[i];
 					string key = keySelector(value);
-					if (!string.IsNullOrWhiteSpace(key) && !result.ContainsKey(key))
+					if (!string.IsNullOrWhiteSpace(key) &&
+						(!result.TryGetValue(key, out T current) ||
+						value.GetInstanceID() < current.GetInstanceID()))
 					{
-						result.Add(key, value);
+						result[key] = value;
 					}
 				}
 				return result;
