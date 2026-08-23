@@ -48,7 +48,6 @@ namespace Toolshed.OilWoodFiring
 			{
 				return;
 			}
-			DestroyLegacyClones();
 			if (HasLiveConfiguredLoader())
 			{
 				return;
@@ -58,6 +57,7 @@ namespace Toolshed.OilWoodFiring
 				return;
 			}
 			_nextAttemptTime = Time.unscaledTime + RetryIntervalSeconds;
+			DestroyLegacyClones();
 			TrySpawnStandpipeClone();
 		}
 
@@ -272,6 +272,7 @@ namespace Toolshed.OilWoodFiring
 
 			_spawnedRoot = cloneRoot;
 			_spawnedLoader = cloneLoader;
+			_selectedLoaderGlobalId = cloneId;
 
 			Main.Log("oil stand cloned/spawned: cloned water standpipe " + BuildHierarchyPath(templateRoot.transform) + " -> " + DescribeLoader(cloneLoader) + ", rate=" + cloneLoader.outputRate.ToString("0.##") + " gal/s");
 		}
